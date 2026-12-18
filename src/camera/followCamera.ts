@@ -37,9 +37,16 @@ export class FollowCamera {
   }
 
   private apply(): void {
-    // Em tela retrato (celular) a câmera se afasta para caber a largura da mesa.
-    const portrait = this.camera.aspect < 1 ? 1.5 : 1;
-    this.camera.position.copy(this.focus).addScaledVector(this.offset, this.zoom * portrait);
+    // Tela em pé (celular): afasta proporcionalmente à estreiteza da tela e sobe a câmera
+    // (visão mais de cima), assim a mesa ocupa a altura que sobra em vez de cortar nas laterais.
+    const aspect = this.camera.aspect;
+    const distance = aspect < 1 ? THREE.MathUtils.clamp(0.82 / aspect, 1, 1.9) : 1;
+    const lift = aspect < 1 ? 1.4 : 1;
+    this.camera.position.set(
+      this.focus.x + this.offset.x * distance * this.zoom,
+      this.focus.y + this.offset.y * distance * lift * this.zoom,
+      this.focus.z + this.offset.z * distance * this.zoom,
+    );
     this.camera.lookAt(this.focus);
   }
 }

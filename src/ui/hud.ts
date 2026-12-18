@@ -20,11 +20,13 @@ export function createHud(root: HTMLElement, quality: QualitySettings): void {
     root.append(dbg);
   }
 
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
   const langBtn = root.querySelector<HTMLButtonElement>('[data-action="lang"]')!;
   langBtn.addEventListener('click', () => setLocale(locale() === 'pt' ? 'en' : 'pt'));
 
   onLocaleChange((m) => {
-    root.querySelector('[data-text="controls"]')!.textContent = m.hud.controls;
+    root.querySelector('[data-text="controls"]')!.textContent = isTouch ? m.hud.controlsTouch : m.hud.controls;
     root.querySelector('[data-text="stage"]')!.textContent = m.hud.stageNote;
     langBtn.textContent = locale() === 'pt' ? 'EN' : 'PT';
     langBtn.setAttribute('aria-label', locale() === 'pt' ? 'Switch to English' : 'Mudar para português');

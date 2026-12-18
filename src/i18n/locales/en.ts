@@ -24,6 +24,7 @@ export const en: Messages = {
   },
   hud: {
     controls: 'WASD / arrows to move · R to reset',
+    controlsTouch: 'Touch controls (joystick) arrive in stage 5',
     stageNote: 'Stage 1 · desk and camera (the car arrives in stage 2)',
   },
   fallback: {

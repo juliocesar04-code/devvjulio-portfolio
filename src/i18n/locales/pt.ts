@@ -23,6 +23,7 @@ export const pt = {
   },
   hud: {
     controls: 'WASD / setas para mover · R para resetar',
+    controlsTouch: 'Controle por toque (joystick) chega na etapa 5',
     stageNote: 'Etapa 1 · mesa e câmera (o carrinho chega na etapa 2)',
   },
   fallback: {
