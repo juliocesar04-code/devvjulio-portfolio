@@ -1,0 +1,28 @@
+{
+  "name": "devvjulio-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio 3D de Julio Cesar (devvjulio) - mesa de setup gamer",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "private": true
+}

@@ -1,0 +1,67 @@
+:root {
+  --bg: #07070c;
+  --fg: #eef3ff;
+  --muted: rgba(238, 243, 255, 0.55);
+  --cyan: #22e4ff;
+  --magenta: #ff2bd6;
+  --glass: rgba(14, 16, 26, 0.55);
+  --line: rgba(255, 255, 255, 0.08);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); }
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+
+#ui { position: fixed; inset: 0; pointer-events: none; }
+#ui > * { pointer-events: auto; }
+
+.hud-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: max(18px, env(safe-area-inset-top)) 24px 0;
+  pointer-events: none;
+}
+.hud-top > * { pointer-events: auto; }
+
+.brand { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+.brand span {
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.chip {
+  font: 600 13px/1 'JetBrains Mono', monospace; letter-spacing: 0.08em;
+  color: var(--fg); background: var(--glass); border: 1px solid var(--line);
+  backdrop-filter: blur(10px); padding: 10px 14px; border-radius: 999px; cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.chip:hover { border-color: var(--cyan); }
+.chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.hud-bottom {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 0 24px max(20px, env(safe-area-inset-bottom));
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+  pointer-events: none;
+  font: 400 12px/1.4 'JetBrains Mono', monospace; color: var(--muted);
+}
+.stage { color: rgba(255, 43, 214, 0.7); text-align: right; }
+
+.debug {
+  position: absolute; top: 64px; left: 24px;
+  font: 400 11px 'JetBrains Mono', monospace; color: var(--cyan);
+}
+
+.fallback {
+  position: fixed; inset: 0; display: grid; place-items: center; padding: 32px;
+  text-align: center; font-size: 18px; color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .hud-bottom { flex-direction: column; align-items: flex-start; }
+  .stage { text-align: left; }
+}
